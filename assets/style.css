@@ -1,0 +1,4074 @@
+/* ==========================================================================
+   STYLE.CSS - VERSIÓN FINAL "PRO APP" (FULL SCREEN SPLIT)
+   ========================================================================== */
+
+/* 1. LIENZO GENERAL */
+#eco-app-container {
+    width: 100vw;
+   
+    height: auto !important; 
+    
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    position: relative;
+    overflow-y: visible !important; 
+    overflow-x: hidden;
+    left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw;
+}
+
+#view-constructor {
+    display: none;
+    width: 100%;
+    /* Mínimo la misma altura que el contenedor principal */
+    min-height: 85vh; 
+    height: auto !important; 
+    
+    /* CAMBIO CLAVE: relative para que ocupe espacio real en el flujo */
+    position: relative !important; 
+    z-index: 20;
+    background: #fcfcfc;
+    overflow: visible !important; /* Eliminamos el scroll interno de 100px */
+}
+/* ==========================================================================
+   2. PANTALLA 1: UBICACIÓN (DISEÑO FULL SCREEN SPLIT)
+   ========================================================================== */
+#view-ubicacion, #view-seleccion {
+    position: relative;
+    width: 100%;
+    /* FORZAMOS LA ALTURA PARA QUE NO SE ACHIQUE */
+    height: 85vh !important; 
+    min-height: 700px !important;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Aseguramos que la tarjeta interna y sus lados ocupen todo el alto */
+.eco-central-card, .card-intro, .card-form {
+    height: 100% !important;
+}
+/* Contenedor que ahora ocupa TODO el espacio (Ya no es una tarjeta flotante) */
+.eco-central-card {
+    display: flex;
+    width: 100%;
+    height: 100%; /* Ocupa todo el alto */
+    background: white;
+    border-radius: 0; /* Sin bordes redondos, es pantalla completa */
+    box-shadow: none;
+    border: none;
+}
+
+/* --- LADO IZQUIERDO: DISEÑO ARQUITECTÓNICO MODULAR --- */
+.card-intro {
+    flex: 0 0 40%;
+    background-color: #47702A;
+    
+    background-image: 
+        /* Capa 1: Degradado Verde Corporativo (Ajustado para mayor contraste) */
+        linear-gradient(135deg, rgba(71, 112, 42, 0.88) 0%, rgba(26, 43, 15, 0.96) 100%),
+        /* Capa 2: Patrón técnico de puntos (Efecto Plano Arquitectónico) */
+        radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+        /* Capa 3: Imagen de Casa Modular Moderna (Alta Calidad) */
+        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop');
+
+    /* Tamaños de las capas: Imagen cubre todo, el patrón se repite cada 30px */
+    background-size: cover, 30px 30px, cover;
+    background-position: center;
+    background-repeat: no-repeat, repeat, no-repeat;
+
+    padding: 60px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Detalle de iluminación extra (Reflejo diagonal) */
+.card-intro::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(45deg, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Estilo para el título dentro de la intro */
+.card-intro h2 strong {
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2); /* Da relieve al texto sobre la foto */
+}
+/* Efecto de luz decorativa (Opcional, hace que brille un poco) */
+.card-intro::before {
+    content: ""; position: absolute; top: -50px; left: -50px; width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.card-intro small {
+    position: relative; z-index: 2;
+    font-size: 12px; letter-spacing: 4px; font-weight: 700;
+    opacity: 0.7; margin-bottom: 20px; display: block; text-transform: uppercase;
+}
+.card-intro h2 {
+    position: relative; z-index: 2;
+    font-size: 52px; /* Título grande */
+    line-height: 1.1; margin: 0 0 30px 0; color: white; font-weight: 700;
+}
+.card-intro p {
+    position: relative; z-index: 2;
+    font-size: 16px; line-height: 1.6; opacity: 0.9; font-weight: 300;
+    max-width: 400px; border-left: 3px solid rgba(255,255,255,0.3); padding-left: 20px;
+}
+
+/* --- LADO DERECHO: FORMULARIO --- */
+.card-form {
+    flex: 1; /* Ocupa el resto */
+    padding: 80px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Grid sutil solo en el lado blanco */
+.card-form::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+    background-size: 40px 40px; z-index: 0; pointer-events: none;
+}
+
+/* Contenedor del form para centrarlo */
+.card-form > * { position: relative; z-index: 2; max-width: 450px; width: 100%; margin: 0 auto; }
+
+.form-group { margin-bottom: 25px; }
+.form-group label {
+    display: block; font-size: 11px; font-weight: 800; color: #333;
+    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* Inputs Premium */
+.eco-input {
+    width: 100%; height: 55px; padding: 0 20px;
+    background-color: #fff; 
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 15px; color: #333; font-weight: 500; 
+    appearance: none; outline: none; transition: all 0.3s ease;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2347702A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 20px center; background-size: 16px;
+}
+.eco-input:focus { border-color: #47702A; box-shadow: 0 10px 25px rgba(71, 112, 42, 0.1); transform: translateY(-2px); }
+
+/* Botón Grande */
+.eco-primary-btn {
+    width: 100%; height: 60px;
+    background: #47702A; color: white; border: none;
+    font-weight: 800; cursor: pointer; text-transform: uppercase; margin-top: 20px;
+    border-radius: 8px; letter-spacing: 2px; font-size: 14px;
+    transition: all 0.3s ease;
+}
+.eco-primary-btn:hover { background: #36581f; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(71, 112, 42, 0.2); }
+
+
+/* ==========================================================
+   RESPONSIVE OVERRIDES 
+   ========================================================== */
+
+/* TABLET GRANDE / LAPTOP PEQUEÑA (Max-width: 1024px) */
+@media (max-width: 1024px) {
+    /* 1. Achicamos el padding de la introducción y del formulario */
+    .card-intro {
+        flex: 0 0 35%; /* Reducimos ligeramente el ancho de la intro */
+        padding: 40px;
+    }
+    
+    .card-intro h2 {
+        font-size: 42px; /* Reducción de 52px */
+    }
+
+    .card-form {
+        padding: 60px; /* Reducción de 80px */
+    }
+}
+
+
+/* TABLET VERTICAL / MÓVIL HORIZONTAL (Max-width: 768px) */
+@media (max-width: 768px) {
+    /* 1. CRÍTICO: El diseño pasa de 2 columnas a 1 columna (Apilamiento) */
+    .eco-central-card {
+        flex-direction: column; 
+        /* En móvil ya no podemos forzar la altura vertical */
+        height: auto; 
+    }
+    
+    /* 2. CRÍTICO: La altura mínima se reduce para permitir scroll */
+    #view-ubicacion, #view-seleccion {
+        height: auto !important; /* Permitir que el contenido defina la altura */
+        min-height: initial !important; /* Desactivar min-height forzado */
+        display: block; /* Volvemos a un flujo de bloque normal */
+        padding-top: 0; /* Limpiamos padding de seguridad */
+        padding-bottom: 0;
+    }
+    
+    /* 3. LADO IZQUIERDO (INTRO): Pasa a ser el encabezado */
+    .card-intro {
+        flex: auto; /* Ocupa todo el ancho */
+        height: 350px !important; /* Altura fija para el fondo visual */
+        min-height: 300px;
+        padding: 40px 30px;
+        justify-content: flex-end; /* Alineamos el texto a la parte inferior de la imagen */
+        text-shadow: 0 2px 5px rgba(0,0,0,0.4); /* Reforzamos el contraste del texto */
+    }
+    
+    .card-intro::after, .card-intro::before {
+        display: none; /* Quitamos detalles de luz para simplificar en móvil */
+    }
+
+    .card-intro h2 {
+        font-size: 34px; /* Tamaño de H1 para móvil */
+        margin-bottom: 10px;
+    }
+    .card-intro p {
+        border-left: none; /* Quitamos el borde decorativo */
+        padding-left: 0;
+        max-width: 100%;
+        font-size: 15px;
+    }
+
+    /* 4. LADO DERECHO (FORMULARIO): Se posiciona inmediatamente debajo */
+    .card-form {
+        padding: 40px 30px;
+        background-color: #ffffff; /* Aseguramos fondo blanco */
+    }
+    
+    /* Contenedor del form: Ocupa todo el ancho disponible */
+    .card-form > * {
+        max-width: 100%; /* Anulamos el max-width: 450px para esta resolución */
+        margin: 0;
+    }
+}
+
+
+/* MÓVIL PEQUEÑO (Max-width: 480px) */
+@media (max-width: 480px) {
+    /* 1. Intro: Más compacta */
+    .card-intro {
+        height: 280px !important;
+        padding: 30px 20px;
+    }
+    
+    .card-intro h2 {
+        font-size: 28px; 
+    }
+    .card-intro small {
+        margin-bottom: 5px;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+    
+    /* 2. Formulario: Más compacto */
+    .card-form {
+        padding: 30px 20px;
+    }
+
+    .card-form::before {
+        background-size: 30px 30px; /* Hacemos el grid más pequeño para que no se vea tan denso */
+    }
+
+    .card-form .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .eco-input {
+        height: 50px; /* Reducción de altura del input */
+        font-size: 14px;
+        background-position: right 15px center; 
+    }
+    
+    .eco-primary-btn {
+        height: 55px; /* Reducción de altura del botón */
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+}
+/* ==========================================================================
+   3. PANTALLA 2: CONSTRUCTOR
+   ========================================================================== */
+#view-constructor { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 20; background: #fcfcfc; }
+
+/* Grid Constructor */
+#view-constructor::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(to right, #e0e0e0 1px, transparent 1px), linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 50px 50px; z-index: 0; pointer-events: none;
+}
+
+/* --- MENÚ SUPERIOR (ICONOS AGRANDADOS) --- */
+.eco-top-bar-container { position: absolute; top: 20px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 100; pointer-events: none; }
+.eco-top-bar { background: white; padding: 12px 50px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); display: flex; gap: 40px; pointer-events: auto; border: 1px solid #eee; }
+
+.eco-menu-item { text-align: center; cursor: pointer; opacity: 1; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #555; background: transparent !important; }
+.eco-menu-item:hover { transform: translateY(-4px); }
+
+/* >>> AQUÍ SE AGRANDAN LOS ICONOS <<< */
+.eco-icon svg { 
+    width: 48px;  /* ANTES 32px -> AHORA 48px */
+    height: 48px; 
+    stroke: #47702A !important; 
+    stroke-width: 1.2px; /* Trazo más fino para que se vea elegante al ser grande */
+    margin-bottom: 8px; 
+    fill: none !important; 
+}
+
+.eco-menu-item span { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: block; color: #888; }
+.eco-menu-item:hover span { color: #47702A; }
+
+/* Switch Calidad */
+.eco-version-floater { position: absolute; top: 130px; left: 50%; transform: translateX(-50%); background: white; padding: 5px 20px; border-radius: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 15px; z-index: 90; border: 1px solid #eee; }
+.eco-version-floater span { font-size: 10px; font-weight: 800; color: #47702A; letter-spacing: 1px; }
+.switch-container { display: flex; gap: 4px; background: #f0f0f0; padding: 3px; border-radius: 20px; }
+.ver-btn { border: none; padding: 5px 15px; font-size: 10px; font-weight: 700; background: transparent; color: #888; cursor: pointer; border-radius: 20px; transition: 0.3s; }
+.ver-btn.active { background: #47702A; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* Submenús */
+.eco-submenu { display: none; position: absolute; top: 120px; left: 50%; transform: translateX(-50%); background: white; padding: 20px; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); gap: 15px; z-index: 120; border-top: 4px solid #47702A; flex-direction: row; flex-wrap: wrap; justify-content: center; min-width: 300px; }
+.eco-submenu.active { display: flex; animation: slideDown 0.2s ease; }
+.eco-module-card { width: 120px; cursor: pointer; text-align: center; transition: 0.2s; padding: 10px; border-radius: 6px; }
+.eco-module-card:hover { background: #f4f9f2; transform: translateY(-2px); }
+.eco-thumb { width: 100%; height: 70px; background: #eee; margin-bottom: 10px; border-radius: 4px; object-fit: cover; }
+.eco-module-card strong { display: block; font-size: 11px; line-height: 1.2; color: #333; }
+
+/* Barra Inferior (Dock) */
+.eco-bottom-bar { position: absolute; bottom: 0; left: 0; width: 100%; background: white; padding: 20px 50px; box-shadow: 0 -10px 40px rgba(0,0,0,0.05); display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-around; z-index: 100; border-top: 4px solid #47702A; }
+.eco-stat { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.eco-stat label { font-size: 10px; font-weight: 800; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+.eco-val-box { padding: 0; border: none; background: transparent; font-size: 18px; font-weight: 700; color: #333; min-width: auto; text-align: center; }
+.eco-stat.highlight .eco-val-box { color: #47702A; font-size: 28px; line-height: 1; }
+.eco-finalize-btn { background: #47702A; color: white; border: none; padding: 0 60px; height: 55px; font-weight: 700; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; box-shadow: 0 10px 25px rgba(71, 112, 42, 0.25); }
+.eco-finalize-btn:hover { background: #36581f; transform: translateY(-2px); }
+
+.eco-currency-toggle { background: transparent; color: #888; border: 1.5px solid #ccc; padding: 0 16px; height: 38px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; text-transform: uppercase; transition: all 0.2s; white-space: nowrap; }
+.eco-currency-toggle:hover { border-color: #47702A; color: #47702A; }
+.eco-currency-toggle.active-clp { background: #47702A; color: white; border-color: #47702A; }
+
+/* Lienzo */
+
+.eco-canvas-area {
+    width: 100%;
+    height: calc(100% - 100px); 
+    overflow-y: auto !important; 
+    display: flex;
+    align-items: flex-start !important; 
+    justify-content: center;
+    padding-top: 160px !important; 
+    padding-bottom: 80px !important;
+}
+
+.eco-built-house {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px;
+    padding: 40px;
+    min-width: 800px; 
+    min-height: 450px; 
+    align-items: center;
+    justify-content: center;
+    
+    /* Borde más suave para el contenedor exterior */
+    border: 2px dashed #ddd !important; 
+    border-radius: 20px;
+    
+    /* Fondo cristalino muy suave */
+    background: rgba(255,255,255,0.4) !important; 
+    transition: all 0.3s ease;
+}
+/* MANTENEMOS TU BARRA ORIGINAL */
+.eco-bottom-bar {
+    position: absolute !important;
+    bottom: 0; left: 0; width: 100% !important;
+    background: white;
+    padding: 15px 50px !important;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.05);
+    z-index: 5000 !important;
+    border-top: 4px solid #47702A;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-around !important; /* TU VALOR ORIGINAL */
+}
+
+#view-sip .eco-bottom-bar {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    padding: 14px 50px !important;
+}
+
+/* BOTÓN PDF TÉCNICO */
+.eco-btn-pdf-tech {
+    width: 55px; 
+    height: 55px; /* Misma altura que el botón verde */
+    background: #ffffff !important; 
+    border: 1.5px solid #eee !important; 
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ESTILO DE TU ICONO PDF */
+.pdf-icon-img {
+    width: 32px !important; /* Tamaño exacto para que respire */
+    height: 32px !important;
+    object-fit: contain;
+    /* Un ligero ajuste para que no se vea pegado al borde verde */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+}
+
+.eco-btn-pdf-tech:hover {
+    border-color: #e74c3c !important; /* El borde se ilumina en rojo al pasar el mouse */
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.eco-btn-pdf-tech:hover .pdf-icon-img {
+    filter: brightness(1.1); /* Hace que los colores del icono resalten más al hover */
+}
+.empty-msg { width: 500px; height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px dashed #ccc; border-radius: 20px; background-color: rgba(255, 255, 255, 0.8); color: #888; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: 1px; line-height: 1.5; }
+
+/* =========================================
+   TARJETAS DE MÓDULOS (DISEÑO PREMIUM)
+   ========================================= */
+
+/* 1. EL CONTENEDOR DE LA TARJETA */
+.eco-module-visual {
+    width: 220px;            /* Más ancho para que respire */
+    min-height: 260px;       /* Altura suficiente para el contenido */
+    background: #ffffff;
+    
+    /* Diseño Flexible Vertical */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+    /* Estética */
+    border-radius: 16px;     /* Bordes muy redondeados */
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Sombra suave */
+    
+    margin: 10px;
+    position: relative;
+    overflow: hidden;        /* Para que nada se salga de los bordes */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: popIn 0.4s ease-out;
+}
+
+/* Efecto al pasar el mouse (Elevación) */
+.eco-module-visual:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(71, 112, 42, 0.15); /* Sombra verdosa */
+    border-color: #47702A;
+}
+
+/* 2. CABECERA DEL ÍCONO (FONDO VERDE SUAVE) */
+.module-icon-header {
+    width: 100%;
+    height: 100px;           /* Área superior amplia */
+    background: linear-gradient(to bottom, #f7fbf5, #fff); /* Degradado sutil */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px dashed #e0e0e0;
+    margin-bottom: 15px;
+}
+
+/* Estilo del SVG dentro de la cabecera */
+.module-icon-header svg {
+    width: 50px;
+    height: 50px;
+    stroke: #47702A;         /* Tu verde corporativo */
+    stroke-width: 1.5px;
+    filter: drop-shadow(0 4px 6px rgba(71, 112, 42, 0.2)); /* Sombra al ícono */
+    transition: transform 0.3s;
+}
+
+.eco-module-visual:hover .module-icon-header svg {
+    transform: scale(1.1);   /* El ícono crece al pasar el mouse */
+}
+
+/* 3. TIPOGRAFÍA Y DATOS */
+.eco-module-visual strong {
+    font-size: 14px;
+    font-weight: 800;
+    color: #2c3e50;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 5px;
+    padding: 0 10px;
+    line-height: 1.3;
+}
+
+/* Etiqueta de Precio (Píldora Verde) */
+.price-badge {
+    background: #47702A;
+    color: white;
+    font-size: 12px !important;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-top: 5px;
+    box-shadow: 0 4px 10px rgba(71, 112, 42, 0.2);
+}
+
+/* Etiqueta de Metros Cuadrados */
+.size-badge {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+    margin-top: 5px;
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* 4. CHECKBOX DE EQUIPAMIENTO (ESTILO BOTÓN) */
+.equip-check {
+    margin-top: auto;        /* Empuja hacia el final de la tarjeta */
+    margin-bottom: 15px;
+    width: 85%;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.equip-check:hover {
+    background: #f9f9f9;
+    border-color: #ccc;
+}
+
+.equip-check span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #555;
+}
+
+/* Checkbox input nativo */
+.equip-check input {
+    accent-color: #47702A; /* Color del tick cuando se marca */
+    transform: scale(1.1);
+}
+
+/* 5. BOTÓN DE CERRAR (X) */
+.eco-close-block {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    color: #e74c3c; /* Rojo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.2s;
+    z-index: 10;
+}
+
+.eco-close-block:hover {
+    background: #e74c3c;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Animación de entrada */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes slideDown { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+
+
+/* =========================================
+   EFECTO PUNTO ACTIVO (CONECTOR GRANDE)
+   ========================================= */
+
+/* 1. El Mástil (Línea conectora) */
+.eco-card-premium::after {
+    content: "";
+    position: absolute;
+    top: -20px; /* Un poco más larga */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px; /* Más gruesa para soportar el punto grande */
+    height: 20px;
+    background-color: #47702A;
+    z-index: 1;
+}
+
+/* 2. El Punto Verde Titilando */
+.eco-card-premium::before {
+    content: "";
+    position: absolute;
+    top: -30px; /* Más arriba por el tamaño */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px; /* PUNTO MÁS GRANDE */
+    height: 18px;
+    background-color: #47702A;
+    border-radius: 50%;
+    z-index: 2;
+    border: 3px solid #fff; /* Borde blanco más marcado */
+    
+    /* EFECTO TITILANTE (Animación de pulsación) */
+    animation: ecoPulse 2s infinite;
+    cursor: help;
+}
+
+/* 3. Definición de la Animación de Pulsación */
+@keyframes ecoPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(71, 112, 42, 0.7);
+        transform: translateX(-50%) scale(1);
+    }
+    70% {
+        /* Crea un aro de luz que se expande */
+        box-shadow: 0 0 0 15px rgba(71, 112, 42, 0);
+        transform: translateX(-50%) scale(1.1);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(71, 112, 42, 0);
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* 4. Hover: El punto reacciona al usuario */
+.eco-card-premium:hover::before {
+    background-color: #36581f; /* Verde más oscuro al pasar el mouse */
+    animation-play-state: paused; /* Se queda quieto cuando el mouse está encima */
+    filter: brightness(1.2);
+}
+
+
+/* Contenedores Principales */
+.eco-left-toolbar, .eco-right-toolbar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 150;
+    pointer-events: none; /* Deja pasar clicks al fondo si es necesario */
+}
+
+.eco-left-toolbar { left: 40px; }
+.eco-right-toolbar { right: 40px; }
+
+/* El Panel (La caja blanca vertical) */
+.eco-toolbar-panel {
+    pointer-events: auto; /* Activa clicks solo en el panel */
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-radius: 4px; /* Bordes menos redondeados para verse técnico */
+    overflow: hidden;
+}
+
+/* El Botón Individual Estilo Herramienta */
+.eco-tool-btn {
+    width: 80px;  /* Un poco más ancho para el texto */
+    height: 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: white;
+    color: #888; /* Gris neutro para iconos no activos */
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 10px;
+}
+
+.eco-tool-btn:last-child { border-bottom: none; }
+
+/* Iconos */
+.eco-tool-btn svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    stroke-width: 1.5px;
+}
+
+/* Etiquetas de texto (Pequeñas y técnicas) */
+.btn-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* --- ESTADO ACTIVO (Como el rojo de tu referencia, pero en verde) --- */
+.active-location {
+    background: #47702A !important; /* Verde Corporativo */
+    color: white !important;
+    border-bottom: none;
+}
+
+.active-location:hover {
+    background: #36581f !important;
+}
+
+/* Hover para botones normales */
+.eco-tool-btn:not(.active-location):hover {
+    background: #f9f9f9;
+    color: #47702A;
+}
+
+/* Estilo especial para Salir */
+.exit-btn:hover {
+    color: #e74c3c; /* Rojo solo al pasar el mouse por Salir */
+}
+
+/* RESPONSIVE MÓVIL (Ajuste para que no tapen el diseño) */
+@media (max-width: 768px) {
+    .eco-left-toolbar, .eco-right-toolbar {
+        top: auto;
+        bottom: 120px; /* Sobre la barra inferior */
+        transform: none;
+    }
+    .eco-left-toolbar { left: 10px; }
+    .eco-right-toolbar { right: 10px; }
+    
+    .eco-tool-btn {
+        width: 60px;
+        height: 65px;
+    }
+    .btn-label { font-size: 7px; }
+}
+
+/* =========================================
+   ESTILOS ORGANIZADOS PARA MENÚ ECOTINY
+   ========================================= */
+
+/* Modificación al contenedor del submenú para permitir bloques */
+.eco-submenu-organized {
+    flex-direction: column !important; /* Apilar grupos verticalmente */
+    align-items: flex-start !important;
+    max-width: 800px; /* Limitar ancho para que no se vea eterno */
+    max-height: 80vh; /* Scroll si es muy alto */
+    overflow-y: auto;
+    padding: 30px !important;
+}
+
+/* Cada Grupo (Grandes, Medianas, Pequeñas) */
+.tiny-group {
+    width: 100%;
+    margin-bottom: 25px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 20px;
+}
+
+.tiny-group:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Títulos de Grupo */
+.group-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #47702A;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 15px 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Contenedor de las tarjetas dentro del grupo */
+.group-items {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-start;
+}
+
+/* Ajuste Responsive para que no se rompa en móvil */
+@media (max-width: 768px) {
+    .eco-submenu-organized {
+        width: 95%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .group-items {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   MENSAJE FLOTANTE (SOLO CAJA - SIN LÍNEAS)
+   ========================================= */
+
+.eco-start-message {
+    position: absolute;
+    
+    /* Altura alineada con el menú */
+    top: 30px; 
+    
+    /* POSICIÓN: Desplazado a la izquierda */
+    left: 50%;
+    margin-left: -630px; /* Ajuste para que quede al lado izquierdo */
+    
+    /* Diseño de la tarjeta */
+    width: 240px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    
+    /* Sombra y Borde */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    z-index: 130;
+    text-align: left;
+    
+    /* Borde verde lateral */
+    border-left: 5px solid #47702A;
+    
+    /* Animación suave de entrada */
+    animation: slideInLeft 0.5s ease-out;
+}
+
+/* IMPORTANTE: Aseguramos que no se dibujen líneas */
+.eco-start-message::before, 
+.eco-start-message::after {
+    display: none !important;
+}
+
+/* TEXTOS */
+.eco-start-message small {
+    display: block; font-size: 10px; font-weight: 800; color: #999;
+    letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase;
+}
+
+.eco-start-message h3 {
+    margin: 0 0 5px 0; font-size: 16px; color: #47702A; font-weight: 900;
+    line-height: 1.2; text-transform: uppercase;
+}
+
+.eco-start-message p {
+    font-size: 11px; color: #666; line-height: 1.4; margin: 0;
+}
+
+/* BOTÓN CERRAR */
+.eco-close-msg {
+    position: absolute; top: 5px; right: 8px; font-size: 18px; color: #ccc;
+    cursor: pointer; transition: 0.2s;
+}
+.eco-close-msg:hover { color: #e74c3c; }
+
+/* ANIMACIÓN */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* RESPONSIVE: Ocultar en pantallas donde no cabe a los lados */
+@media (max-width: 1300px) {
+    .eco-start-message { display: none !important; }
+}
+
+
+
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS PASO 2: SELECCIÓN DE PROYECTO (CORREGIDO)
+   ========================================================================== */
+
+
+
+/* Layout Dividido */
+.eco-split-layout {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- COLUMNA IZQUIERDA (BRANDING VISUAL) --- */
+.split-visual {
+    flex: 4; /* 40% del ancho */
+    background-color: #47702A;
+    background-image: 
+        radial-gradient(circle at top right, rgba(255,255,255,0.1) 0%, transparent 40%),
+        linear-gradient(135deg, #47702A 0%, #1e3512 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Patrón de fondo sutil */
+.split-visual::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.1;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 2px, transparent 2px, transparent 10px);
+}
+
+.visual-content { position: relative; z-index: 2; max-width: 400px; }
+
+.brand-tag { 
+    font-size: 11px; letter-spacing: 4px; font-weight: 800; 
+    background: rgba(255,255,255,0.15); padding: 6px 12px; 
+    border-radius: 4px; display: inline-block; margin-bottom: 25px; 
+    backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.2);
+}
+
+.split-visual h1 { 
+    font-size: 52px; line-height: 1.05; margin-bottom: 25px; 
+    color: white; font-weight: 700;
+}
+
+.split-visual p { 
+    font-size: 16px; opacity: 0.9; line-height: 1.6; font-weight: 300;
+    border-left: 3px solid rgba(255,255,255,0.4); padding-left: 20px;
+}
+
+
+/* --- COLUMNA DERECHA (OPCIONES) --- */
+.split-content {
+    flex: 6; /* 60% del ancho */
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px; background: white; position: relative;
+}
+
+.content-wrapper { width: 100%; max-width: 550px; }
+
+.step-indicator { 
+    font-size: 10px; font-weight: 800; color: #bbb; 
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; 
+}
+
+.content-wrapper h2 { 
+    font-size: 36px; color: #2c3e50; margin: 0 0 40px 0; 
+    font-weight: 700; letter-spacing: -0.5px;
+}
+
+/* Botón Volver */
+.back-link {
+    background: none; border: none; color: #999;
+    cursor: pointer; font-weight: 700; margin-bottom: 20px;
+    font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
+    transition: 0.2s; padding: 0;
+}
+.back-link:hover { color: #47702A; transform: translateX(-4px); }
+
+
+/* --- BOTONES DE SELECCIÓN (ECO-CHOICE-BTN) --- */
+/* ==========================================================================
+   ESTILOS DE BOTONES DE SELECCIÓN (MODULAR / TINY) - DISEÑO SENIOR
+   ========================================================================== */
+
+.eco-choice-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 25px 30px; /* Más espacio horizontal */
+    background: #ffffff;
+    
+    /* Borde sutil inicial */
+    border: 1px solid rgba(0,0,0,0.05); 
+    border-radius: 12px;
+    
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animación suave pro */
+    
+    /* Sombra elegante (Glassy feel) */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    
+    margin-bottom: 20px;
+    overflow: hidden; /* Para efectos de brillo */
+}
+
+/* Efecto Hover Premium */
+.eco-choice-btn:hover {
+    border-color: #47702A;
+    transform: translateY(-5px) scale(1.01); /* Pequeño zoom y elevación */
+    box-shadow: 0 15px 30px rgba(71, 112, 42, 0.15); /* Sombra verde */
+}
+
+/* Línea decorativa lateral al hacer hover (Toque Pro) */
+.eco-choice-btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #47702A;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.eco-choice-btn:hover::before {
+    opacity: 1;
+}
+
+/* --- ÍCONO IZQUIERDO --- */
+.choice-icon {
+    width: 60px;
+    height: 60px;
+    
+    /* Fondo verde muy suave y transparente */
+    background: rgba(71, 112, 42, 0.08); 
+    border-radius: 12px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 25px;
+    flex-shrink: 0;
+    color: #47702A;
+    transition: all 0.3s ease;
+}
+
+.choice-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.8px; /* Líneas un poco más gruesas */
+}
+
+/* Al hacer hover, el ícono se invierte */
+.eco-choice-btn:hover .choice-icon {
+    background: #47702A;
+    color: white;
+    box-shadow: 0 5px 15px rgba(71, 112, 42, 0.3);
+}
+
+/* --- TEXTOS --- */
+.choice-text {
+    flex: 1;
+    text-align: left;
+}
+
+.choice-text strong {
+    display: block;
+    font-size: 16px; /* Tamaño equilibrado */
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+.choice-text span {
+    display: block;
+    font-size: 13px;
+    color: #888; /* Gris suave */
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.eco-choice-btn:hover .choice-text strong {
+    color: #47702A; /* Título se pone verde */
+}
+
+/* --- FLECHA DERECHA (Círculo) --- */
+.choice-arrow {
+    width: 35px;
+    height: 35px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ccc;
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 20px;
+    transition: all 0.3s ease;
+}
+
+.eco-choice-btn:hover .choice-arrow {
+    background: #47702A;
+    color: white;
+    transform: translateX(5px);
+}
+/* --- BOTÓN VOLVER SUTIL (EN PANEL BLANCO) --- */
+.eco-back-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #b0b0b0; /* Gris suave para no distraer */
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    z-index: 50;
+}
+
+.eco-back-nav svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
+}
+
+.eco-back-nav:hover {
+    color: #47702A; /* Verde al pasar el mouse */
+}
+
+.eco-back-nav:hover svg {
+    transform: translateX(-4px); /* Pequeña animación de flecha */
+}
+
+/* --- CSS DE EMERGENCIA PARA EL SWITCH --- */
+.ver-btn {
+    border: 1px solid #ccc !important;
+    background-color: white !important;
+    color: #888 !important;
+    transition: 0.3s !important;
+}
+
+.ver-btn.active {
+    background-color: #47702A !important; /* Verde forzado */
+    color: white !important;
+    border-color: #47702A !important;
+    box-shadow: 0 4px 10px rgba(71, 112, 42, 0.2) !important;
+}
+
+/* =========================================
+   TITULO DE SELECCIÓN (ESTILO PREMIUM)
+   ========================================= */
+
+
+/* 1. Contenedor del grupo (Aquí va la línea) */
+.eco-title-group {
+    text-align: left;
+    margin-bottom: 50px;
+    
+    /* LA LÍNEA VERDE */
+    border-left: 5px solid #47702A; 
+    
+    /* ESPACIO ENTRE LÍNEA Y TEXTO */
+    padding-left: 30px; 
+    
+    /* Ajuste para que se vea compacto */
+    display: inline-block;
+    width: 100%;
+}
+
+/* 2. Texto pequeño "COTIZA LA" */
+.eco-pre-title {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700; 
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px; /* Un poco más de aire */
+    line-height: 1;
+}
+
+/* 3. Título grande "SOLUCIÓN QUE DESEES" */
+.eco-big-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 35px;      
+    line-height: 1.1;    
+    font-weight: 800;    
+    color: #3c3c3c;         
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* RESPONSIVE (MÓVIL) */
+@media (max-width: 768px) {
+    .eco-title-group {
+        border-left: 4px solid #47702A; /* Un poco más fina en móvil */
+        padding-left: 20px;
+        margin-bottom: 30px;
+    }
+    .eco-big-title {
+        font-size: 32px;
+    }
+}
+
+/* Ajuste para móvil */
+
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .eco-split-layout { flex-direction: column; overflow-y: auto; height: auto; }
+    .split-visual { flex: 0 0 auto; width: 100%; padding: 50px 30px; text-align: center; }
+    .split-visual p { display: none; }
+    .split-content { padding: 40px 20px; }
+    .eco-choice-btn { padding: 20px; }
+    .choice-icon { width: 50px; height: 50px; margin-right: 15px; }
+    .choice-text strong { font-size: 16px; }
+}
+
+
+
+/* =========================================
+   CONTADOR M2 FLOTANTE (ESTILO PLANO)
+   ========================================= */
+
+.eco-floating-m2 {
+    position: absolute;
+    /* Ubicación: Arriba a la izquierda del lienzo */
+    top: 50px; 
+    left: 80px; 
+        /* Tipografía Impactante */
+    font-size: 60px;
+    font-weight: 900;
+    color: #47702A; /* Verde Corporativo */
+    
+    /* Efectos */
+    z-index: 4;   /* Detrás de las tarjetas pero sobre el grid */
+    pointer-events: none; /* Para que no moleste al clic */
+    transition: all 0.3s ease;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: -2px;
+}
+
+/* Posición cuando es Tiny (Derecha) */
+.eco-floating-m2.pos-right {
+    opacity: 4;
+    left: auto;
+    left: 40px; /* Se pega a la derecha */
+}
+
+/* En móvil lo hacemos más chico */
+@media (max-width: 768px) {
+    .eco-floating-m2 {
+        font-size: 30px;
+        top: 20px;
+        left: 20px;
+    }
+}
+
+
+
+
+
+
+/* Botón de información al lado del Switch */
+.eco-info-trigger {
+    width: 20px;
+    height: 20px;
+    margin-left: 12px;
+    color: #47702A;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.3s;
+}
+.eco-info-trigger:hover { opacity: 1; transform: scale(1.2); }
+/* ==========================================================================
+   MODAL DE ESPECIFICACIONES TÉCNICAS - ESTILOS COMPLETOS
+   ========================================================================== */
+
+/* 1. Base del Modal (Flotante - Se mantiene fijo) */
+.eco-modal {
+    position: fixed;
+    z-index: 10000 !important; 
+    left: 0; top: 0; 
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(4px);
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    overflow-y: auto; /* Permite scroll en móvil */
+    padding: 20px 0;
+}
+
+/* 2. Contenido del Modal (Caja Blanca) */
+.eco-modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 650px; /* Ancho ideal en escritorio */
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+}
+
+/* 3. Estructura del Tooltip y Titulación (Mantenido) */
+.close-modal {
+    position: absolute; right: 20px; top: 15px;
+    font-size: 30px; color: #ccc; cursor: pointer;
+}
+.modal-header h3 { color: #47702A; margin: 0; font-weight: 800; }
+.modal-header p { color: #888; font-size: 13px; margin-bottom: 25px; }
+
+
+/* --- ESTRUCTURA DE COMPARACIÓN FLEXBOX (ESCRITORIO) --- */
+.comparison-grid-container {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; 
+    box-sizing: border-box;
+}
+
+/* Cada Fila (Elemento base) */
+.comparison-row {
+    display: flex;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+    width: 100%;
+}
+
+.comparison-row:nth-child(odd) { background-color: #fafafa; } 
+.comparison-row:last-child { border-bottom: none; }
+
+/* 1. Encabezado de la Tabla */
+.comparison-row.header {
+    background: #47702A;
+    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+/* 2. Definición de las 3 Columnas */
+.feature-col {
+    flex: 2; /* 40% del ancho */
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    padding: 0 5px;
+}
+
+.elite-col, .superior-col {
+    flex: 1.5; /* 30% del ancho cada una */
+    text-align: right;
+    font-size: 12px;
+    padding: 0 5px;
+}
+
+.comparison-row.header .feature-col { text-align: left; }
+.comparison-row.header .elite-col, .comparison-row.header .superior-col { text-align: center; }
+
+
+/* =========================================
+   RESPONSIVIDAD MÓVIL (< 600px): SOLUCIÓN RADICAL
+   ========================================= */
+@media (max-width: 600px) {
+    /* 1. Base del Modal: Empujamos todo hacia abajo para que NO CHOQUE con la barra de navegación del navegador/WP */
+    .eco-modal {
+        align-items: flex-start; /* Alineamos arriba */
+        overflow-y: auto;
+        padding-top: 60px !important; /* EMPUJA EL MODAL 60PX HACIA ABAJO */
+        padding-bottom: 20px;
+    }
+
+    /* 2. Contenido del Modal (Caja Blanca) */
+    .eco-modal-content {
+        width: 98% !important; /* Usamos el 98% del ancho para máxima visibilidad */
+        max-width: 98% !important;
+        padding: 15px !important; 
+        margin: 0 auto; /* Quitamos el margen vertical extra */
+        transform: none !important;
+        box-sizing: border-box;
+    }
+    
+    /* 3. Encabezado del Modal (REDUCCIÓN MÁXIMA DE FUENTE) */
+    .modal-header h3 {
+        font-size: 15px !important; /* Reducción extrema a 15px */
+        line-height: 1.1;
+    }
+    .modal-header p {
+        font-size: 10px !important; /* Subtítulo muy pequeño */
+    }
+
+    /* 4. Botón de Cerrar (para que no tape nada) */
+    .close-modal {
+        right: 8px !important; 
+        top: 8px !important;
+        font-size: 24px !important;
+    }
+    
+    /* 5. Tabla de Comparación (Ajuste fino) */
+    .elite-col, .superior-col {
+        font-size: 11px !important;
+    }
+}
+/* =============================================================
+   RESPONSIVIDAD BARRA DE CÁLCULO (1250px hacia abajo)
+   ============================================================= */
+@media (max-width: 1250px) {
+    /* 1. BARRA DE CÁLCULO: Apilamiento vertical (Inicio de la transición) */
+    .eco-bottom-bar {
+        flex-direction: column !important; 
+        align-items: center; 
+        padding: 15px 30px !important; 
+        height: auto !important; 
+        justify-content: space-around !important;
+
+        /* CRÍTICO: Vuelve al flujo normal (ya no está fixed) */
+        position: relative !important; 
+        bottom: auto !important;
+        
+        /* Margen para separarse del contenido superior */
+        margin-top: 50px !important; 
+    }
+    
+    /* 2. Ítems de cálculo (Pasan a ser filas de etiqueta/valor) */
+    .eco-stat {
+        flex: 0 0 100%; 
+        width: 100%;
+        padding: 10px 0;
+        flex-direction: row; 
+        justify-content: space-between;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .eco-stat:last-of-type { border-bottom: none; }
+    
+    /* 3. Grupo de botones (Cotizar/PDF) */
+    .eco-btn-actions-group {
+        flex: 0 0 100%; 
+        width: 100%;
+        justify-content: center; 
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+    }
+    
+    /* 4. Ajustes del Lienzo */
+    #view-constructor {
+        height: auto !important; /* Permite que el contenido defina la altura */
+        overflow: visible !important;
+    }
+    .eco-canvas-area {
+        height: auto !important;
+        overflow: visible !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .eco-stat.highlight .eco-val-box { font-size: 24px; text-align: right; }
+    /* 3. Grupo de botones (Cotizar/PDF) */
+    .eco-btn-actions-group {
+        flex: 0 0 100%; 
+        width: 100%;
+        
+        /* CAMBIO CLAVE: Alineación a la derecha */
+        justify-content: flex-end; 
+        
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #ddd;
+    }
+    
+    /* Regla para el botón final de Cotizar (lo hacemos compacto) */
+    .eco-finalize-btn {
+        padding: 0 30px !important; /* REDUCCIÓN DEL ANCHO */
+        flex-grow: 0 !important; /* NO se estira */
+        width: auto !important; 
+        
+        /* Mantenemos la altura para que esté alineado con el PDF */
+        height: 55px; 
+    }
+    
+    /* Aseguramos que el botón PDF mantenga su tamaño compacto y quede a la izquierda del Cotizar */
+    .eco-btn-pdf-tech {
+        flex-grow: 0 !important; 
+        width: 55px !important;
+        margin-right: 10px; /* Espacio entre el PDF y el Cotizar */
+    }
+}
+
+
+
+/* =========================================
+   TARJETAS PREMIUM ECOMODULARES
+   ========================================= */
+
+/* 1. El Contenedor de la Tarjeta */
+.eco-card-premium {
+    width: 220px !important; 
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #efefef;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: visible !important; /* Para el tooltip */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    margin: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.eco-card-premium:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    border-color: #47702A;
+}
+
+/* 2. La Imagen */
+.eco-card-image {
+    width: 100%;
+    height: 140px !important; /* Bajamos de 150px a 140px para que se vea equilibrada */
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    background: #f5f5f5;
+}
+
+.eco-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.eco-card-premium:hover .eco-card-image img {
+    transform: scale(1.08);
+}
+
+/* 3. Cuerpo de la Tarjeta */
+.eco-card-content {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.eco-card-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* 4. Fila de Datos (UF y M2) */
+.eco-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meta-uf {
+    background: #47702A;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.meta-m2 {
+    color: #888;
+    font-size: 11px;
+    font-weight: 600;
+    background: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* 5. Fila de Equipamiento (Minimalista) */
+.eco-card-equip {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.equip-label-clean {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.equip-label-clean input {
+    accent-color: #47702A;
+    width: 16px;
+    height: 16px;
+}
+
+.equip-text {
+    font-size: 10px;
+    color: #555;
+    font-weight: 500;
+}
+
+.equip-text strong {
+    color: #47702A;
+}
+
+
+/* Estilo específico para el mensaje de "No incluye" */
+.no-equip-box {
+    justify-content: center; /* Centramos el texto informativo */
+    background-color: #fafafa; /* Un gris muy tenue para diferenciar */
+    border-radius: 6px;
+    border-top: none; /* Quitamos la línea para que parezca una etiqueta */
+    padding: 8px !important;
+}
+
+.no-equip-text {
+    font-size: 10px;
+    color: #999;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+}
+/* 6. Botón Cerrar (X) Minimalista */
+.eco-card-close {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    color: #ff4d4d;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 20;
+    border: 1px solid #eee;
+    transition: 0.2s;
+}
+
+.eco-card-close svg { width: 14px; height: 14px; }
+.eco-card-close:hover { background: #ff4d4d; color: #fff; transform: rotate(90deg); border-color: #ff4d4d; }
+
+/* 7. RE-ESTILO TOOLTIP (Más profesional) */
+.eco-info-help { position: relative; }
+.help-circle {
+    width: 18px;
+    height: 18px;
+    background: #f0f0f0;
+    color: #999;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: help;
+}
+
+.eco-card-equip:hover .help-circle { background: #47702A; color: #fff; }
+/* --- TOOLTIP MEJORADO (PROFESIONAL) --- */
+.help-tooltip {
+    visibility: hidden;
+    position: absolute;
+    bottom: 145%; /* Más arriba del icono */
+    right: -15px;
+    width: 260px; /* Más ancho para que el texto respire */
+    background: #ffffff !important; /* Cambiamos a BLANCO para máxima claridad */
+    color: #333333 !important;
+    padding: 20px !important;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    z-index: 99999 !important;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: none;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.15); /* Sombra más suave y profunda */
+    border: 1px solid #e0e0e0; /* Borde sutil */
+}
+
+/* Flecha del globo blanca */
+.help-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #ffffff transparent transparent transparent;
+}
+
+/* Título dentro del tooltip */
+.help-tooltip strong {
+    display: block;
+    color: #47702A; /* Verde corporativo */
+    margin-bottom: 8px;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 5px;
+}
+
+/* El texto descriptivo */
+.help-tooltip p {
+    margin: 0;
+    color: #555;
+    font-weight: 400;
+}
+
+/* Estado activo del icono de información */
+.help-circle {
+    background: #f0f0f0 !important;
+    color: #47702A !important;
+    border: 1px solid #e0e0e0;
+    transition: 0.2s;
+}
+
+.eco-info-help:hover .help-circle {
+    background: #47702A !important;
+    color: white !important;
+    transform: scale(1.15);
+}
+
+
+/* USAMOS EL ID DEL CONTENEDOR PARA GANAR PRIORIDAD */
+#eco-app-container .help-tooltip {
+    display: block !important;
+    visibility: hidden !important; /* Oculto por defecto */
+    position: absolute !important;
+    bottom: 130% !important;
+    right: -10px !important;
+    width: 250px !important;
+    background: #ffffff !important;
+    color: #333333 !important;
+    padding: 20px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    z-index: 999999 !important;
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25) !important;
+    border: 1px solid #e0e0e0 !important;
+    pointer-events: none !important;
+}
+
+/* ACTIVACIÓN: Cuando pasas el mouse por el icono "i" */
+#eco-app-container .eco-info-help:hover .help-tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Flecha del globo */
+#eco-app-container .help-tooltip::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 15px !important;
+    border-width: 10px !important;
+    border-style: solid !important;
+    border-color: #ffffff transparent transparent transparent !important;
+}
+
+/* Título interno */
+#eco-app-container .help-tooltip strong {
+    display: block !important;
+    color: #47702A !important;
+    margin-bottom: 8px !important;
+    font-weight: 800 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    padding-bottom: 5px !important;
+}
+
+/* El Icono "i" */
+#eco-app-container .help-circle {
+    width: 20px !important;
+    height: 20px !important;
+    background: #f0f0f0 !important;
+    color: #47702A !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    cursor: help !important;
+}
+
+
+
+
+/* ==========================================================================
+   RESPONSIVIDAD PASO 1: AJUSTE DE TARJETAS PARA LAPTOPS (1520px - 1435px)
+   ========================================================================== */
+
+/* 1. Medida Crítica: 1520px */
+@media (max-width: 1520px) {
+    /* Achicamos las tarjetas un poco (de 220px a 200px) */
+    .eco-card-premium {
+        width: 200px !important;
+    }
+    
+    /* Reducimos la altura de la imagen para mantener la proporción */
+    .eco-card-image {
+        height: 120px !important;
+    }
+
+    /* Reducimos el espacio entre tarjetas para ganar ancho */
+    .eco-built-house {
+        gap: 15px 10px !important;
+        max-width: 1300px !important;
+    }
+
+   
+}
+
+@media (max-width: 1435px) {
+    
+    /* 1. Ocultar Barra Izquierda (UBICACIÓN) */
+    .eco-left-toolbar {
+        display: none !important; 
+    }
+    
+    /* 2. Ocultar Barra Derecha (SALIR) */
+    .eco-right-toolbar {
+        display: none !important;
+    }
+    
+    /* Si el menú modular de pestañas también se desordena, podrías querer ocultar sus etiquetas: */
+    #menu-group-modular .eco-menu-item .btn-label {
+         /* display: none; */ /* Descomentar solo si el menú de pestañas superior también se daña */
+    }
+}
+
+/* ==========================================================================
+   5. RESPONSIVIDAD FULL (< 700px)
+   ========================================================================== */
+
+@media (max-width: 700px) {
+    /* 1. Ajuste del Lienzo */
+    .eco-canvas-area {
+        padding-top: 180px !important;
+        padding-bottom: 250px !important; /* Aumentamos aire para que el precio no tape nada */
+    }
+
+    .eco-built-house {
+        padding: 10px !important;
+        gap: 15px 8px !important; /* Espacio entre mini-cards */
+        min-width: 0 !important;
+        min-height: auto !important;
+    }
+
+    /* 2. TARJETAS MINIATURA (3 por fila si el cel es ancho, 2 si es chico) */
+    .eco-card-premium {
+        width: calc(48% - 5px) !important; /* 2 por fila con aire */
+        min-width: 140px !important;
+        margin: 0 !important;
+    }
+
+    .eco-card-image { height: 90px !important; }
+    
+    .eco-card-content { padding: 10px !important; }
+
+    .eco-card-title {
+        font-size: 10px !important;
+        height: 24px;
+        margin-bottom: 5px !important;
+    }
+
+    .meta-uf, .meta-m2 {
+        font-size: 8px !important;
+        padding: 2px 5px !important;
+    }
+
+    /* 3. Equipamiento / Planta estándar */
+    .eco-card-equip {
+        min-height: 35px !important;
+        padding-top: 5px !important;
+        margin-top: 5px !important;
+    }
+
+    .no-equip-text, .equip-text { font-size: 8px !important; }
+
+    /* 4. Punto titilante más pequeño */
+    .eco-card-premium::before { width: 10px !important; height: 10px !important; top: -18px !important; }
+    .eco-card-premium::after { height: 10px !important; top: -10px !important; }
+
+    /* 5. Menú Superior Deslizable */
+    .eco-top-bar {
+        padding: 10px !important;
+        gap: 15px !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important;
+    }
+    .eco-menu-item { flex: 0 0 auto; }
+    .eco-icon svg { width: 42px !important; height: 42px !important; }
+
+    /* 6. Barra de precios vertical */
+    .eco-bottom-bar {
+        position: fixed !important;
+        bottom: 0;
+        flex-direction: column !important;
+        padding: 15px !important;
+        gap: 8px;
+    }
+    .eco-stat {
+        flex-direction: row !important;
+        justify-content: space-between;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .eco-floating-m2 { display: none !important; }
+}
+
+/* Ajuste para 3 columnas en tablets pequeñas (600px - 800px) */
+@media (min-width: 600px) and (max-width: 800px) {
+    .eco-card-premium {
+        width: calc(33.33% - 10px) !important; /* 3 por fila */
+    }
+}
+
+
+/* ==========================================================================
+   CONFIGURADOR ECOTINY - AJUSTE DE PRECISIÓN MILIMÉTRICA
+   ========================================================================== */
+
+/* 1. Contenedor Principal */
+#ecotiny-configurator {
+    position: relative;
+    z-index: 10 !important;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto !important; 
+    
+    /* AJUSTE: De 80px bajamos a 40px */
+    padding-top: 40px !important; 
+    
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+/* 2. Tabs (Botones de modelos) */
+.tiny-tabs-container {
+    display: flex;
+    gap: 15px !important; 
+    /* BAJAMOS de 52px a 42px: Esto hace que el cuadro blanco SUBA más */
+    margin-bottom: 42px !important; 
+    position: relative;
+    z-index: 20;
+    justify-content: center;
+    width: 100%;
+}
+
+.tiny-tab {
+    /* MODIFICA ESTOS VALORES: */
+    min-width: 220px !important; /* Forza a que todos tengan el mismo largo imponente */
+    padding: 18px 45px !important; /* Más alto y mucho más aire a los lados */
+    
+    /* MANTENER EL RESTO: */
+    background: #cccccc !important; 
+    border: none !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 12px; /* Subimos a 12px para que no se vea tan pequeña la letra en un botón tan grande */
+    border-radius: 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tiny-tab.active {
+    background: #47702A !important;
+    color: #ffffff !important;
+}
+
+/* Triangulito del activo */
+.tiny-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #47702A;
+}
+
+/* 3. Switch de Calidad (Elite/Superior) */
+#view-constructor.mode-tiny .eco-version-floater {
+    /* AJUSTE: De 180px bajamos a 140px */
+    top: 190px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    position: absolute !important;
+    z-index: 100 !important;
+}
+
+.tiny-main-layout {
+    display: grid;
+    /* Laterales fijos en 260px, el centro (1fr) se estira sin límites */
+    grid-template-columns: 260px 1fr 260px !important; 
+    gap: 15px !important; 
+    width: 100% !important;
+    max-width: 100% !important; 
+    padding: 0 10px;
+    align-items: center !important;
+    box-sizing: border-box;
+}
+.tiny-side-panel {
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+    width: 260px !important;
+    min-width: 260px !important;
+    height: fit-content;
+}
+.panel-header {
+    background: #47702A;
+    color: white;
+    padding: 15px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* 1. El contenedor grande (Ahora idéntico al modular) */
+.tiny-visual-center {
+    background: transparent !important;
+    border: 2px dashed #ccc !important;
+    border-radius: 20px !important;
+    /* Aumentamos el padding a 40px para que la imagen se vea más chica dentro */
+    padding: 40px !important; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+#tiny-main-image {
+    width: 100% !important;
+    max-width: 850px !important;
+    height: auto !important;
+    display: block;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+    object-fit: contain;
+}
+
+.sip-slideshow {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+}
+.sip-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    opacity: 0;
+    animation: sipFade 16s infinite;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+}
+.sip-slide:nth-child(1) { animation-delay: 0s; }
+.sip-slide:nth-child(2) { animation-delay: 4s; }
+.sip-slide:nth-child(3) { animation-delay: 8s; }
+.sip-slide:nth-child(4) { animation-delay: 12s; }
+
+@keyframes sipFade {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    25%  { opacity: 1; }
+    30%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* =====================================================
+   RESPONSIVIDAD #view-sip — KIT AUTOARMADO SIP
+   ===================================================== */
+
+/* Padding superior — deja espacio para título + cajitas flotantes */
+.sip-content-wrapper {
+    padding-top: 190px;
+    box-sizing: border-box;
+}
+
+/* Paneles alineados desde arriba (el grid base usa align-items:center) */
+#view-sip .tiny-main-layout {
+    align-items: start !important;
+}
+
+/* SIP: toolbars alineados al top, visibles hasta 600px (override reglas globales) */
+#view-sip .eco-left-toolbar,
+#view-sip .eco-right-toolbar {
+    top: 33px !important;
+    transform: none !important;
+    display: block !important;
+    bottom: auto !important;
+}
+@media (max-width: 600px) {
+    #view-sip .eco-left-toolbar,
+    #view-sip .eco-right-toolbar {
+        display: none !important;
+    }
+}
+
+/* Cajitas: scroll horizontal en pantallas medianas/pequeñas */
+@media (max-width: 900px) {
+    .sip-benefits-row {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important;
+        padding: 0 16px 4px !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 8px !important;
+    }
+    .sip-benefits-row::-webkit-scrollbar { display: none; }
+    .sip-benefit-card {
+        flex-shrink: 0 !important;
+        min-width: 90px !important;
+        max-width: 90px !important;
+    }
+}
+
+/* Slideshow un poco más compacto para ceder espacio vertical a las cajitas */
+#view-sip .sip-slideshow {
+    max-width: 680px;
+}
+
+/* TABLET (≤ 1000px): desbloquear scroll, imagen arriba + paneles en fila */
+@media (max-width: 1000px) {
+    #view-sip {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-y: auto !important;
+    }
+    .sip-content-wrapper {
+        align-items: flex-start !important;
+        padding-top: 170px;
+        overflow: visible !important;
+    }
+    #view-sip .eco-bottom-bar {
+        padding: 12px 20px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        height: auto !important;
+    }
+}
+
+/* TABLET PEQUEÑO (≤ 713px) */
+@media (max-width: 713px) {
+    .sip-title-bar {
+        top: 14px !important;
+    }
+    .sip-title-inner {
+        padding: 9px 22px !important;
+        font-size: 11px !important;
+        letter-spacing: 0.5px !important;
+    }
+    .sip-content-wrapper {
+        padding-top: 150px !important;
+    }
+    #view-sip .eco-bottom-bar {
+        padding: 10px 15px !important;
+        gap: 6px !important;
+    }
+    #view-sip .eco-stat {
+        flex: 1 1 calc(50% - 6px) !important;
+        min-width: 110px !important;
+    }
+    #view-sip .eco-btn-actions-group {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        margin-left: auto !important;
+        justify-content: flex-end !important;
+        border-top: none !important;
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+    #view-sip .eco-finalize-btn {
+        width: auto !important;
+        font-size: 12px !important;
+        padding: 12px 20px !important;
+    }
+}
+
+/* MÓVIL (≤ 560px): columna única, todo apilado */
+@media (max-width: 560px) {
+    .sip-title-bar {
+        top: 10px !important;
+    }
+    .sip-title-inner {
+        padding: 7px 16px !important;
+        font-size: 10px !important;
+    }
+    .sip-content-wrapper {
+        padding-top: 130px !important;
+    }
+    .sip-benefits-row {
+        gap: 6px !important;
+    }
+    .sip-benefit-card {
+        padding: 8px 10px !important;
+        min-width: 70px !important;
+        max-width: 90px !important;
+    }
+    .sip-benefit-card strong { font-size: 8px !important; }
+    .sip-benefit-card small  { font-size: 8px !important; }
+    #view-sip .tiny-main-layout {
+        grid-template-columns: 1fr !important;
+        padding: 10px 8px !important;
+        gap: 14px !important;
+    }
+    #view-sip .tiny-visual-center {
+        grid-column: 1 !important;
+    }
+    .sip-slideshow {
+        max-width: 100% !important;
+    }
+    #view-sip .eco-bottom-bar {
+        padding: 10px 10px !important;
+        gap: 5px !important;
+    }
+    #view-sip .eco-stat {
+        flex: 1 1 calc(50% - 5px) !important;
+        min-width: 100px !important;
+    }
+    #view-sip .eco-stat label {
+        font-size: 9px !important;
+    }
+    #view-sip .eco-val-box {
+        font-size: 11px !important;
+    }
+}
+
+/* --- Cajitas de beneficios SIP --- */
+.sip-benefits-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.sip-benefit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-width: 100px;
+    flex: 1;
+    max-width: 140px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.sip-benefit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(71,112,42,0.1);
+}
+.sip-benefit-card svg {
+    width: 22px;
+    height: 22px;
+    stroke: #47702A;
+    margin-bottom: 2px;
+}
+.sip-benefit-card strong {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #333;
+    text-transform: uppercase;
+}
+.sip-benefit-card small {
+    font-size: 9.5px;
+    color: #888;
+    line-height: 1.3;
+}
+
+/* --- Badge precio SIP --- */
+.sip-price-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.sip-price-label {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #47702A;
+    text-transform: uppercase;
+}
+.sip-price-sub {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* --- Ítem certificación --- */
+.sip-cert-item {
+    background: #f4f9f0 !important;
+    color: #47702A !important;
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    text-align: center;
+    border-radius: 6px;
+    justify-content: center !important;
+}
+
+
+/* 5. Limpieza */
+.tiny-tab::before { display: none; }
+#view-constructor.mode-tiny .eco-top-bar-container { display: none !important; }
+
+
+.panel-header {
+    background: #47702A;
+    color: white;
+    padding: 15px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- ESTILOS DE EQUIPAMIENTO BASE (IZQUIERDA) --- */
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f2f2f2;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+    background: white !important;
+}
+
+.feature-item::before {
+    content: "✓";
+    color: #47702A;
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* --- ESTILOS DE MEJORAS DISPONIBLES (DERECHA) --- */
+.upgrade-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #f5f5f5;
+    margin: 10px; /* Separación interna */
+    background: #ffffff !important;
+}
+
+.upgrade-option:hover {
+    background: #f9fbf8 !important;
+    border-color: #47702A;
+}
+
+.upgrade-option input[type="checkbox"] {
+    accent-color: #47702A;
+    width: 18px;
+    height: 18px;
+}
+
+.upgrade-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.upgrade-info strong {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.2;
+}
+
+.upgrade-info span {
+    font-size: 11px;
+    color: #47702A;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+
+
+.zoom-indicator {
+    font-size: 10px;
+    font-weight: 800;
+    color: #ccc;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    width: 100%;
+}
+
+#tiny-main-image {
+    width: 100%;
+    height: auto;
+    max-height: 750px;
+    object-fit: contain;
+}
+/* ELIMINAR COMPLETAMENTE LA BARRA SUPERIOR EN MODO TINY */
+#view-constructor.mode-tiny .eco-top-bar-container {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+}
+
+/* También nos aseguramos que el fondo del constructor no tenga un padding que deje ese hueco */
+#view-constructor.mode-tiny {
+    padding-top: 0 !important;
+}
+/* 5. Responsive */
+@media (max-width: 1200px) {
+    .tiny-main-layout { grid-template-columns: 1fr; gap: 20px; }
+    .tiny-side-panel { width: 100%; }
+    #ecotiny-configurator { padding: 0 15px; }
+}
+
+
+/* ==========================================================================
+   RESPONSIVIDAD TOTAL - ECOMODULARES PRO (MOBILE, TABLET & DESKTOP)
+   ========================================================================== */
+@media (max-width: 600px) {
+    .empty-msg {
+        /* CRÍTICO: El ancho ahora ocupa un porcentaje */
+        width: 90% !important; /* Ocupa el 90% del espacio disponible */
+        max-width: 90% !important; 
+        height: auto; /* Dejamos que la altura se ajuste al texto */
+        min-height: 200px;
+        padding: 30px 15px; /* Reducimos el padding interno */
+        margin: 20px auto !important; /* Más compacto */
+    }
+    .empty-msg p {
+        font-size: 14px !important; /* Hacemos el texto más chico */
+    }
+}
+
+
+/* PASO 1: OCULTAR HERRAMIENTAS LATERALES EN MÓVIL */
+@media (max-width: 750px) {
+    .eco-left-toolbar, 
+    .eco-right-toolbar {
+        display: none !important;
+    }
+}
+@media (max-width: 1574px) {
+    /* 1. Reducimos márgenes y espacios siempre en esta medida */
+    #ecotiny-configurator { padding: 0 10px !important; }
+    .tiny-main-layout { gap: 15px !important; width: 100% !important; }
+    .tiny-side-panel { width: 250px !important; min-width: 250px !important; }
+
+    /* ------------------------------------------------------------
+       LÓGICA DE BOTONES (UBICACIÓN / SALIR)
+       ------------------------------------------------------------ */
+
+    /* ESCENARIO A: Si NO hay modelo seleccionado (Placeholder visible) */
+    /* Mantenemos los botones al centro porque hay espacio de sobra */
+    #view-constructor:not(.config-activa) .eco-left-toolbar,
+    #view-constructor:not(.config-activa) .eco-right-toolbar {
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        bottom: auto !important;
+    }
+
+    /* ESCENARIO B: Si SE SELECCIONA UN MODELO (.config-activa) */
+    /* Los bajamos automáticamente para que no choquen con los cuadros laterales */
+    .config-activa .eco-left-toolbar, 
+    .config-activa .eco-right-toolbar {
+        top: auto !important;
+        bottom: 160px !important; /* Saltan a la esquina inferior */
+        transform: none !important;
+        transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    
+}
+
+@media (max-width: 1000px) {
+    /* 1. Base del contenedor para permitir el flujo natural */
+    #eco-app-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    #view-constructor {
+        position: relative !important;
+        height: auto !important;
+        min-height: 100vh;
+    }
+
+    /* 2. Estructura Grid: Imagen (arriba) y 2 Cuadros (centro) */
+    .tiny-main-layout {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important; /* Dos columnas */
+        gap: 15px !important;
+        padding: 20px 10px !important;
+        max-width: 100% !important;
+    }
+
+    /* Imagen ocupa todo el ancho */
+    .tiny-visual-center {
+        grid-column: 1 / span 2 !important; 
+        order: -1 !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    /* Los cuadros se adaptan al 50% cada uno */
+    .tiny-side-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* 3. BARRA DE CÁLCULOS: Solución al Footer */
+    .eco-bottom-bar {
+        grid-column: 1 / span 2 !important; /* Ocupa todo el ancho abajo */
+        position: sticky !important; /* CAMBIO CLAVE: No es fixed, es sticky */
+        bottom: 0; /* Se pega al borde inferior de la pantalla */
+        left: 0;
+        width: 100%;
+        background: white;
+        z-index: 1000 !important;
+        border-top: 3px solid #47702A;
+        padding: 15px !important;
+        box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        margin-top: 30px; /* Separación de los cuadros */
+        
+        /* En móvil la barra de cálculos fluye mejor con los items en fila */
+        display: flex !important;
+        flex-wrap: wrap !important;
+        height: auto !important;
+    }
+
+  
+}
+
+@media (max-width: 713px) {
+    /* 1. Ponemos los botones uno debajo de otro */
+    .tiny-tabs-container {
+        flex-direction: column !important; /* Cambio de horizontal a vertical */
+        gap: 8px !important; /* Espacio pequeño entre bloques */
+        margin-bottom: 110px !important; /* Aumentamos el margen para que el switch no tape los botones */
+        padding: 0 20px !important;
+    }
+
+    /* 2. Ajustamos el tamaño del botón para que ocupe todo el ancho */
+    .tiny-tab {
+        width: 100% !important;
+        min-width: 100% !important; /* Quitamos los 220px fijos */
+        padding: 15px !important;
+        font-size: 11px !important; /* Reducimos un poco la letra para que se vea elegante */
+        text-align: center;
+        border-radius: 4px !important; /* Suavizamos un poco las esquinas en móvil */
+    }
+
+    /* 3. Reposicionamos el Switch de Calidad (Elite/Superior) */
+    /* Como ahora los botones son 3 filas, el switch debe bajar su posición */
+    #view-constructor.mode-tiny .eco-version-floater {
+        top: 135px !important; 
+        width: 80% !important; 
+        justify-content: center;
+    }
+
+    /* 4. Ajuste del triangulito indicador (Opcional) */
+    /* En vertical, el triangulito puede estorbar, lo dejamos solo para el último */
+    .tiny-tab.active::after {
+        bottom: -5px;
+        border-top-width: 5px;
+    }
+     /* OCULTAR EL CONTADOR DE M2 GIGANTE */
+    .eco-floating-m2 {
+        display: none !important;
+    }
+    
+    /* 1. FORZAR EL LAYOUT DE PANELES A UNA COLUMNA */
+    .tiny-main-layout {
+        grid-template-columns: 1fr !important; /* ¡De 2 columnas a 1 columna! */
+        gap: 20px !important; /* Más espacio vertical entre paneles */
+        padding: 20px 10px !important;
+    }
+
+    /* 2. Asegurar que los paneles laterales ocupen todo el ancho */
+    .tiny-side-panel {
+        width: 100% !important;
+        min-width: auto !important;
+        margin-bottom: 15px;
+    }
+    
+    /* 3. Ajustar el espaciado interno de los paneles */
+    .panel-header {
+        padding: 12px;
+        font-size: 11px;
+    }
+    
+    .feature-item, .upgrade-option {
+        padding: 10px !important; /* Más espacio en la lista */
+        font-size: 12px;
+    }
+    
+    /* Asegurar que el botón de la terraza (si existe) no se estire demasiado */
+    .upgrade-option .upgrade-info strong, 
+    .upgrade-option .upgrade-info span {
+        font-size: 11px !important;
+    }
+}
+
+/* ==========================================================
+   SISTEMA DE NOTIFICACIONES (TOASTS PRO)
+   ========================================================== */
+
+/* Contenedor principal de las alertas */
+#eco-toast-container {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 10000; /* Por encima de todo */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none; /* No bloquea clicks en el fondo */
+}
+
+/* Estilo base de la tarjeta de notificación */
+.eco-toast {
+    pointer-events: auto; /* Permite interactuar si es necesario */
+    background: #ffffff;
+    min-width: 320px;
+    max-width: 400px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    border: 1px solid #f0f0f0;
+    
+    /* Animación de entrada */
+    animation: toastIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.4s ease;
+}
+
+/* Variación de ERROR (Rojo corporativo suave) */
+.eco-toast-error {
+    border-left: 6px solid #e74c3c;
+}
+.eco-toast-error .toast-icon {
+    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+/* Variación de ÉXITO (Verde Ecomodulares) */
+.eco-toast-success {
+    border-left: 6px solid #47702A;
+}
+.eco-toast-success .toast-icon {
+    color: #47702A;
+    background: rgba(71, 112, 42, 0.1);
+}
+
+/* Icono circular */
+.toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Mensaje de texto */
+.toast-msg {
+    color: #2c3e50;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Animaciones */
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    #eco-toast-container {
+        top: 20px;
+        right: 20px;
+        left: 20px; /* Ocupa el ancho completo en móvil */
+    }
+    .eco-toast {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+
+/* EMPTY MSJE TINY */
+
+.zoom-indicator {
+    width: 100%;             /* Asegura que ocupe todo el ancho */
+    text-align: center;      /* Centra el texto */
+    display: block;          /* Lo trata como un bloque independiente */
+    font-size: 10px;
+    font-weight: 800;
+    color: #cccccc;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+/* Aplicando tus estilos exactos */
+.empty-msg { 
+    width: 500px; 
+    height: 250px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    border: 3px dashed #ccc; 
+    border-radius: 20px; 
+    background-color: rgba(255, 255, 255, 0.8); 
+    color: #888; 
+    text-align: center; 
+    font-size: 14px; 
+    font-weight: 600; 
+    letter-spacing: 1px; 
+    line-height: 1.5; 
+    margin: 40px auto; /* Para centrarlo horizontalmente */
+    z-index: 10 !important;
+
+}
+
+/* Un pequeño ajuste para que el texto respire mejor */
+.empty-msg p {
+    margin: 0;
+    text-transform: uppercase;
+}
+
+
+
+/* ==========================================================
+   STEP FILTER CSS 
+   ========================================================== */
+#view-pre-configuracion {
+    width: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    background-image: 
+        linear-gradient(#f0f0f0 1px, transparent 1px), 
+        linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+    background-size: 40px 40px;
+    margin-top:30px;
+    margin-bottom:30px
+
+}
+/* HEADER SECTION */
+.filter-header-section {
+    width: 100%;
+    background-color: transparent;  
+    background-image: none;          
+    padding: 40px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.filter-header-content {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+.filter-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+}
+
+.filter-header-text {
+    flex: 1;
+}
+
+.filter-header-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 5px 0;
+}
+
+.filter-header-title {
+    font-size: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 8px 0;
+    line-height: 1.1;
+}
+
+.filter-header-subtitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: #47702A;
+    margin: 0 0 30px 0;
+}
+
+.filter-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.filter-header-text {
+    flex: 1;
+}
+
+.filter-btn-build {
+    background-color: #47702A;
+    color: white;
+    padding: 16px 80px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.filter-btn-build:hover {
+    background-color: #3a5c21;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(71, 112, 42, 0.2);
+}
+
+.filter-container {
+    display: flex;
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 40px 0;
+    gap: 80px;
+    position: relative;
+    z-index: 2;
+}
+
+.filter-left-section {
+    flex: 0 0 35%;
+    padding: 0 50px;
+    display: flex;
+    align-items: center;
+   
+}
+
+.filter-text-content {
+    width: 100%;
+}
+
+.filter-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 10px 0;
+}
+
+.filter-title {
+    font-size: 35px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 30px 0;
+    line-height: 1.1;
+}
+
+.filter-helper-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.eco-back-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+.eco-back-nav:hover {
+    opacity: 0.8;
+}
+
+.filter-right-section {
+    flex: 1;
+    padding: 0 50px;
+}
+
+.filter-controls {
+    background: white;
+    padding: 30px 40px; 
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: row; 
+    align-items: center; 
+    gap: 30px; 
+}
+
+
+.filter-slider-wrapper {
+    flex: 1; 
+    min-width: 150px;
+    
+    margin-bottom: 0 !important; 
+        padding-top: 10px; 
+}
+
+.filter-slider-wrapper:last-of-type {
+    margin-bottom: 30px;
+}
+
+.filter-label-title {
+    display: block;
+    font-size: 16px; 
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.filter-slider-container {
+    width: 100%;
+}
+
+.filter-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #47702A 0%, #47702A 0%, #e0e0e0 0%, #e0e0e0 100%);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.filter-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #47702A;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(71, 112, 42, 0.3);
+    transition: all 0.2s ease;
+}
+
+.filter-slider::-webkit-slider-thumb:hover {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 4px 12px rgba(71, 112, 42, 0.4);
+}
+
+.filter-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #47702A;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(71, 112, 42, 0.3);
+    transition: all 0.2s ease;
+}
+
+.filter-slider::-moz-range-thumb:hover {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 4px 12px rgba(71, 112, 42, 0.4);
+}
+
+.slider-labels-range {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+}
+
+.filter-btn-apply {
+    flex: 0 0 180px; 
+    min-height: 55px; 
+    padding: 15px 10px;
+    margin: 0 !important; 
+}
+
+.filter-btn-apply:disabled {
+    background-color: #999;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.filter-btn-apply.active {
+    background-color: #47702A;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.filter-btn-apply.active:hover {
+    background-color: #3a5c21;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(71, 112, 42, 0.2);
+}
+
+
+
+.filter-results-section {
+    width: 100%;
+    background-color: transparent;  
+    padding: 60px 0;
+    position: relative;
+    z-index: 2;
+    background-image: none;         
+}
+
+.filter-results-content {
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+.filter-templates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+    margin-top: 20px;
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+    .filter-templates-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+.filter-template-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px; 
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.filter-template-card:hover {
+    box-shadow: 0 10px 25px rgba(71, 112, 42, 0.15); 
+    transform: translateY(-4px); 
+    border-color: #47702A;
+}
+
+.filter-template-card.selected {
+    border: 3px solid #47702A;
+    box-shadow: 0 0 0 4px rgba(71, 112, 42, 0.1); 
+}
+
+.template-title-m2 {
+    padding: 10px 15px 5px 15px; 
+    text-align: left; 
+    border-bottom: 2px solid #f0f0f0; 
+}
+
+.template-title-m2 .template-name {
+    font-size: 23px; 
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800; 
+    color: #333;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.template-title-m2 .template-m2 {
+    font-size: 22px; 
+    font-weight: 900;
+    color: #47702A;
+    margin: 5px 0 0 0;
+}
+
+.template-image {
+    width: 100%;
+    height: 150px; 
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.template-info {
+    padding: 15px; 
+    text-align: left; 
+}
+.template-desc {
+    font-size: 12px;
+    color: #777;
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;  
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.template-specs {
+    display: none; 
+}
+
+.template-btn-select {
+    width: auto;
+    padding: 10px 25px;
+    margin-top: 12px;
+    background-color: #cccccc;
+    color: #666666;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    align-self: flex-start;
+}
+.template-btn-select:hover {
+    background-color: #47702A;  
+    color: white;               
+    transform: translateY(-1px);
+}
+
+.template-btn-select:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================
+   RESPONSIVE OVERRIDES
+   ========================================================== */
+
+/* --- TABLET GRANDE / LAPTOP PEQUEÑA (Max-width: 1115px) --- */
+@media (max-width: 1115px) {
+    /* 1. Global: Reducción de padding lateral */
+    .filter-header-content,
+    .filter-results-content,
+    .filter-left-section,
+    .filter-right-section {
+        padding: 0 30px; 
+    }
+
+    .filter-templates-grid {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 20px;
+        margin-top: 25px;
+    }
+    
+    .filter-container {
+        gap: 40px;
+        max-width: 100%;
+    }
+    
+    .filter-left-section {
+        flex: 0 0 30%; 
+    }
+
+    .filter-btn-build {
+        padding: 14px 60px;
+    }
+}
+
+
+/* --- TABLET LANDSCAPE / DESKTOP ESTÁNDAR (Max-width: 1023px) --- */
+@media (max-width: 1023px) {
+    
+    .filter-container {
+        flex-direction: column; 
+        gap: 40px; 
+        padding: 40px 0;
+    }
+    
+    .filter-left-section {
+        flex: auto; 
+    }
+    
+    .filter-templates-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 20px;
+    }
+    
+    .filter-controls {
+        align-items: center; 
+    }
+}
+/* ==========================================================
+   MÓVIL PEQUEÑO (Max-width: 649px) - STACKING DE FILTROS/LAYOUT
+   ========================================================== */
+@media (max-width: 649px) {
+    /* Global: Reducir Padding al mínimo */
+    .filter-header-content,
+    .filter-results-content,
+    .filter-left-section,
+    .filter-right-section {
+        padding: 0 20px; 
+    }
+    
+    .filter-header-section,
+    .filter-results-section {
+        padding: 30px 0; 
+    }
+    
+    .filter-header-title {
+    }
+    .filter-header-subtitle {
+        font-size: 18px; 
+    }
+    
+    .filter-btn-build {
+        padding: 14px 40px; 
+        font-size: 15px;
+    }
+    
+    .filter-container {
+        flex-direction: column; 
+        gap: 30px; 
+        padding: 30px 0;
+    }
+    
+    .filter-left-section {
+        flex: auto;
+    }
+
+    .filter-controls {
+        flex-direction: column; 
+        padding: 20px; 
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .filter-slider-wrapper {
+        width: 100%;
+        min-width: initial;
+    }
+    
+    .filter-btn-apply {
+        flex: none; 
+        width: 100%; 
+        min-height: 48px; 
+    }
+
+    /* Grid de Resultados: 1 Columna */
+    .filter-templates-grid {
+        grid-template-columns: repeat(1, 1fr); 
+        gap: 15px; 
+    }
+    
+    /* Ajustes Tipográficos de Tarjeta para Móvil */
+    .template-title-m2 .template-name {
+        font-size: 16px;
+    }
+    .template-title-m2 .template-m2 {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================================
+   MÓVIL EXTREMO (Max-width: 480px) - Botón MANTENIDO EN FILA (Compactado)
+   ========================================================== */
+@media (max-width: 480px) {
+    .filter-header-wrapper {
+    }
+
+    .filter-header-title {
+        font-size: 26px; 
+    }
+    .filter-header-subtitle {
+        font-size: 16px; 
+    }
+    .filter-title {
+        font-size: 26px; 
+        margin-bottom: 15px; 
+    }
+    
+
+    .filter-btn-build {
+        padding: 10px 25px; 
+        font-size: 14px; 
+    }
+    
+    .filter-controls {
+        padding: 15px;
+    }
+    
+    .filter-header-content,
+    .filter-results-content,
+    .filter-left-section,
+    .filter-right-section {
+        padding: 0 15px; 
+    }
+}
+
+/* ==========================================================
+   ESTILOS PARA RESULTADOS VACÍOS (Empty State)
+   ========================================================== */
+
+.filter-empty-section {
+    width: 100%;
+    padding: 60px 0 100px 0; 
+    text-align: center;
+}
+
+.filter-empty-content {
+    max-width: 500px; 
+    margin: 0 auto;
+    padding: 40px;
+    
+    background: #ffffff;
+    border: 1px solid #E5E7EB; /* Borde muy sutil */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-empty-content svg {
+    color: #9CA3AF; 
+    width: 60px; 
+    height: 60px;
+    margin-bottom: 20px;
+    stroke-width: 1.8; 
+}
+
+.filter-empty-content p {
+    font-size: 18px;
+    font-weight: 600;
+    color: #4B5563; 
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.filter-empty-content .helper-text {
+    font-size: 15px;
+    color: #9CA3AF;
+    margin-bottom: 30px;
+}
+
+.filter-empty-content .adjust-btn {
+    background-color: #47702A;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-empty-content .adjust-btn:hover {
+    background-color: #3a5c21;
+}
+/* ⚠️ Corrección Responsiva para Tablet/Mobile */
+@media (max-width: 1024px) {
+    /* Ajustamos left: 60px a 40px para la compactación de 1024px */
+    .card-intro .eco-back-nav {
+        left: 40px; 
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mantenemos el mismo posicionamiento pero ajustamos las coordenadas para el móvil */
+    .card-intro .eco-back-nav {
+        top: 20px;
+        left: 20px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustamos left a 20px para la compactación de 480px */
+    .card-intro .eco-back-nav {
+        left: 20px; 
+    }
+}
+@media (max-width: 649px) {
+    .filter-empty-content {
+        max-width: 95%; 
+        padding: 30px 20px;
+    }
+    .filter-empty-content svg {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 15px;
+    }
+    .filter-empty-content p {
+        font-size: 16px;
+    }
+}
+
+
+/* ============================================================
+   CAROUSEL ECOMODULARES - 3 TARJETAS CON HOVER SELECCIONADA
+   ============================================================ */
+
+/* 1. Contenedor Principal */
+.tiny-carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 770px;
+    margin: -0px auto 15px auto;
+    padding: 0 50px;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+/* 2. Ventana de Visualización */
+.tiny-slider-window {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding: 20px 0 35px 0;
+    perspective: 1000px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.tiny-slider-window::-webkit-scrollbar {
+    display: none;
+}
+
+/* 3. Pista de Tarjetas */
+.tiny-slider-track {
+    display: flex;
+    gap: 0;
+    width: max-content;
+    padding: 0 5px;
+}
+
+/* ============================================================
+   TARJETA - ESTADO NORMAL (DESENFOCADA)
+   ============================================================ */
+.tiny-slide-card {
+    flex: 0 0 220px;
+    height: 110px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: pointer;
+    margin: 0 5px;
+    
+    /* Estado Base */
+    transform: scale(0.94) translateY(4px);
+    opacity: 0.68;
+    filter: grayscale(0.35);
+    
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+    
+    display: flex;
+    flex-direction: column;
+    will-change: transform, opacity, filter;
+}
+
+/* ============================================================
+   TARJETA - ESTADO ENFOCADO (EFECTO 3D POP)
+   ============================================================ */
+.tiny-slide-card.focus-center {
+    opacity: 1;
+    filter: grayscale(0);
+    transform: scale(1.08) translateY(-8px);
+    z-index: 10;
+    border: 2px solid #47702A;
+    box-shadow: 
+        0 16px 40px rgba(71, 112, 42, 0.18),
+        0 0 0 1px rgba(71, 112, 42, 0.1);
+}
+
+/* ============================================================
+   TARJETA - ESTADO ACTIVO/SELECCIONADO
+   ============================================================ */
+.tiny-slide-card.active {
+    opacity: 1;
+    filter: grayscale(0);
+    border: 2px solid #47702A;
+}
+
+/* ============================================================
+   TARJETA - HOVER CUANDO ESTÁ SELECCIONADA
+   ============================================================ */
+.tiny-slide-card.active:hover {
+    transform: scale(1.12) translateY(-12px);
+    box-shadow: 
+        0 20px 50px rgba(71, 112, 42, 0.25),
+        0 0 0 2px rgba(71, 112, 42, 0.15);
+    border-color: #47702A;
+}
+
+.tiny-slide-card.active:active {
+    transform: scale(1.05) translateY(-6px);
+}
+
+/* ============================================================
+   IMAGEN DEL PLANO
+   ============================================================ */
+.tiny-card-img {
+    flex: 0 0 68px;
+    width: 100%;
+    background: linear-gradient(135deg, #f9f9f9 0%, #fdfcfd 100%);
+    overflow: hidden;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.tiny-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.tiny-slide-card:hover .tiny-card-img img {
+    transform: scale(1.08);
+    opacity: 1;
+}
+
+.tiny-slide-card.focus-center .tiny-card-img img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.tiny-slide-card.active:hover .tiny-card-img img {
+    transform: scale(1.12);
+    opacity: 1;
+}
+
+/* ============================================================
+   BLOQUE DE INFORMACIÓN
+   ============================================================ */
+.tiny-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    padding: 6px 8px;
+}
+
+.m2-tag {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #999;
+    transition: color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2a2a2a;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    line-height: 1.2;
+}
+
+/* Estados de Enfoque */
+.tiny-slide-card.focus-center .name {
+    color: #47702A;
+    font-weight: 800;
+    font-size: 11.5px;
+}
+
+.tiny-slide-card.focus-center .m2-tag {
+    color: #47702A;
+}
+
+.tiny-slide-card.active .name {
+    color: #47702A;
+    font-weight: 800;
+}
+
+.tiny-slide-card.active .m2-tag {
+    color: #47702A;
+}
+
+/* ============================================================
+   FLECHAS DE NAVEGACIÓN
+   ============================================================ */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid #e5e5e5;
+    color: #47702A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 150;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.carousel-arrow:hover {
+    background: #47702A;
+    border-color: #47702A;
+    box-shadow: 0 8px 20px rgba(71, 112, 42, 0.25);
+    transform: translateY(-50%) scale(1.12);
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.carousel-arrow svg {
+    width: 20px;
+    height: 20px;
+    stroke: #47702A;
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+}
+
+.carousel-arrow:hover svg {
+    stroke: #ffffff;
+}
+
+.carousel-arrow.prev {
+    left: 0;
+}
+
+.carousel-arrow.next {
+    right: 0;
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 768px) {
+    .tiny-carousel-container {
+        max-width: 100%;
+        padding: 0 45px;
+        margin: -30px auto 12px;
+    }
+
+    .tiny-slide-card {
+        flex: 0 0 180px;
+        height: 100px;
+    }
+
+    .tiny-card-img {
+        flex: 0 0 60px;
+    }
+
+    .carousel-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .carousel-arrow svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .name {
+        font-size: 10px;
+    }
+
+    .m2-tag {
+        font-size: 7.5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tiny-carousel-container {
+        padding: 0 40px;
+        margin: -25px auto 10px;
+    }
+
+    .tiny-slide-card {
+        flex: 0 0 150px;
+        height: 90px;
+    }
+
+    .tiny-card-img {
+        flex: 0 0 52px;
+    }
+
+    .tiny-card-info {
+        padding: 4px 6px;
+    }
+
+    .carousel-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .carousel-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .name {
+        font-size: 9px;
+    }
+
+    .m2-tag {
+        font-size: 7px;
+    }
+}
+
+
+/* --- Estilo para el Checkbox con "X" Plomo (No Disponible) --- */
+
+.upgrade-option.is-denied input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    background: #f4f4f4; /* Fondo un poco más oscuro */
+    position: relative;
+    cursor: not-allowed;
+    display: block !important;
+}
+
+/* Dibujamos la X en color PLOMO */
+.upgrade-option.is-denied input[type="checkbox"]::after {
+    content: "×"; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    color: #777777; /* Color Plomo / Gris Profesional */
+    font-size: 20px;
+    font-weight: 900;
+}
+
+/* Atenuamos el texto para que combine con el plomo */
+.upgrade-option.is-denied .upgrade-info strong {
+    color: #999 !important;
+}
+.upgrade-option.is-denied .upgrade-info span {
+    color: #bbb !important;
+}
+
+/* --- CONTENEDOR DEL ICONO "i" --- */
+.eco-info-help {
+    position: relative;
+    margin-left: auto; /* Lo empuja a la derecha del label */
+    padding-left: 10px;
+}
+
+.help-circle {
+    width: 18px;
+    height: 18px;
+    background: #f0f0f0;
+    color: #47702A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    cursor: help;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+/* --- EL GLOBO DE INFORMACIÓN (TOOLTIP) --- */
+.help-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 50%;
+    right: 130%; /* Aparece a la izquierda del panel */
+    transform: translateY(50%) translateX(10px);
+    width: 220px;
+    background: #ffffff;
+    color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+    z-index: 9999;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Triangulito indicador */
+.help-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-top: -8px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: transparent transparent transparent white;
+}
+
+/* Mostrar al pasar el mouse */
+.eco-info-help:hover .help-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(50%) translateX(0);
+}
+
+.help-tooltip strong {
+    display: block;
+    font-size: 10px;
+    color: #47702A;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.help-tooltip p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #666;
+    font-weight: 400;
+}
+
+/* =====================================================
+   AJUSTE DE PANELES EN MÓVIL BLOQUE TINY PANELES LATERALES (< 560 )
+/* ==========================================================================
+   ========================================================================== */
+
+@media (max-width: 560px) {
+    
+    /* 1. APILAMIENTO TOTAL DE PANELES LATERALES */
+    .tiny-main-layout {
+        display: flex !important; /* LO CAMBIAMOS A FLEX (en lugar de grid) */
+        flex-direction: column !important; /* Columna: Uno debajo del otro */
+        gap: 20px !important; /* Espacio vertical entre paneles */
+        padding: 15px 10px !important;
+    }
+
+    
+    /* 2. REORDENAMIENTO VISUAL para el orden deseado: Imagen -> Base -> Mejoras */
+    
+    /* La imagen (visual-center) va primero (Order: 1) */
+    .tiny-visual-center {
+        order: 1 !important; 
+        width: 100% !important;
+        padding: 10px !important; 
+    }
+
+    .tiny-side-panel:first-child { 
+        order: 2 !important; 
+        width: 100% !important;
+        min-width: auto !important;
+    }
+
+    .tiny-side-panel:last-child { 
+        order: 3 !important; 
+        width: 100% !important;
+        min-width: auto !important;
+    }
+
+    .tiny-side-panel .panel-body {
+        height: auto !important; /* Se adapta al contenido */
+        overflow: visible !important; /* No más scroll interno */
+        padding: 15px !important;
+    }
+    
+    .panel-header { font-size: 11px !important; }
+    .feature-item, .upgrade-option { font-size: 11.5px !important; }
+
+     #view-constructor.mode-tiny .eco-version-floater {
+        /* CAMBIO AQUÍ: Probemos subirlo a 110px (desde 170px) */
+        top: 98px !important; 
+        
+        width: 80% !important; 
+        justify-content: center;
+        transform: translateX(-50%) !important; /* Aseguramos que quede centrado */
+    }
+}
+
+@media (min-width: 1250px) {
+    #ecotiny-configurator {
+        padding-bottom: 150px !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+}
+
+/* =====================================================================
+   AJUSTE FINAL DE BOTONES LATERALES (RANGO CRÍTICO: 1577px a 1810px)
+   ===================================================================== */
+
+@media (min-width: 1577px) and (max-width: 1810px) {
+    
+    /* 1. AJUSTE DE POSICIÓN VERTICAL (TOP) - VALOR CONFIRMADO */
+    .eco-left-toolbar {
+        top: 730px !important; /* <-- VALOR CONFIRMADO POR TI */
+        left: 70px !important; 
+    }
+    
+    .eco-right-toolbar {
+        top: 730px !important; /* <-- VALOR CONFIRMADO POR TI */
+        right: 70px !important; 
+    }
+    
+    /* 2. AJUSTE DE TAMAÑO (Mantener tu ajuste de tamaño si funciona) */
+    .eco-tool-btn {
+        padding: 5px 8px !important; 
+    }
+    
+    .eco-tool-btn svg {
+        width: 16px !important; 
+        height: 16px !important;
+    }
+
+    .eco-tool-btn .btn-label {
+        font-size: 9px !important; 
+        margin-top: 1px !important; 
+    }
+}
+
+/* =====================================================================
+   AJUSTE CAROUSEL ECOTINY — PANTALLAS GRANDES
+   ===================================================================== */
+
+@media (min-width: 1500px) and (max-width: 1549px) {
+    .tiny-carousel-container {
+        margin-top: -10px !important;
+    }
+}
+
+@media (min-width: 1550px) {
+    .tiny-carousel-container {
+        margin-top: -50px !important;
+    }
+}
